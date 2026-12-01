@@ -16,7 +16,7 @@
 - **Storage Credential:** `sc_aircargo_dev`
 - **External Locations:** `ext_aircargo_landing`, `ext_aircargo_bronze`, `ext_aircargo_silver`, `ext_aircargo_gold`
 - **Catalog:** `aircargo_dev`
-  - Schemas: `landing`, `bronze`, `silver`, `gold`
+  - Schemas: `landing`, `bronze`, `silver`, `gold`, `governance`
   - External Volume: `/Volumes/aircargo_dev/landing/raw_files/`
 
 ---
@@ -45,10 +45,10 @@
 - [x] Build Quarantine table pattern for malformed JSON payloads and schema drift
 
 ### Phase 3: Silver Layer (Cleansing, H3 Indexing, SCD & PII Governance)
-- [ ] Parse and unpack nested JSON payloads (`from_json`, array exploding, schema enforcement)
+- [x] Parse and unpack JSON payloads (`from_json`, schema enforcement, deduplication, Delta `CHECK` constraints) (`05_silver_flight_telemetry`)
+- [x] Implement idempotent `MERGE INTO` (SCD Type 1 for airports, Pipeline DQ Gate for cargo manifests) (`06_silver_reference_and_cargo`)
+- [x] Configure Unity Catalog data governance: dynamic column-level masking (`SET MASK`) and tag-based policies for sensitive client PII (`07_silver_governance_pii_masking`)
 - [ ] Implement spatial indexing using Uber H3 grid for real-time flight position mapping
-- [ ] Implement Slowly Changing Dimensions (SCD Type 1 for cargo status, SCD Type 2 for flight legs) using `MERGE INTO`
-- [ ] Configure Unity Catalog data governance: column-level masking and tag-based policies for sensitive client PII
 - [ ] Enrich streaming telemetry with reference airport coordinates and ambient weather dimensions
 
 ### Phase 4: Code Modularization, Unit Testing & CI/CD
