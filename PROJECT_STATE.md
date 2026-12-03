@@ -48,8 +48,8 @@
 - [x] Parse and unpack JSON payloads (`from_json`, schema enforcement, deduplication, Delta `CHECK` constraints) (`05_silver_flight_telemetry`)
 - [x] Implement idempotent `MERGE INTO` (SCD Type 1 for airports, Pipeline DQ Gate for cargo manifests) (`06_silver_reference_and_cargo`)
 - [x] Configure Unity Catalog data governance: dynamic column-level masking (`SET MASK`) and tag-based policies for sensitive client PII (`07_silver_governance_pii_masking`)
-- [ ] Implement spatial indexing using Uber H3 grid for real-time flight position mapping
-- [ ] Enrich streaming telemetry with reference airport coordinates and ambient weather dimensions
+- [x] Implement spatial indexing using Uber H3 grid for real-time flight position mapping
+- [x] Enrich streaming telemetry with reference airport coordinates and ambient weather dimensions
 
 ### Phase 4: Code Modularization, Unit Testing & CI/CD
 - [ ] Establish secure CI/CD service principal or GitHub Actions OIDC connection to Azure
@@ -59,9 +59,9 @@
 - [ ] Enforce Pull Request (PR) review workflow before merging into `main`
 
 ### Phase 5: Gold Layer (Star Schema, Business Metrics & Performance Tuning)
-- [ ] Design Dimensional Model (Fact tables: `fact_cargo_tracking`, `fact_flight_delays`; Dimension tables: `dim_aircraft`, `dim_airport`)
-- [ ] Calculate core KPIs: cargo transit delays, fuel burn proxies, SLA breaches, high-risk corridor analytics
-- [ ] Performance Tuning & Storage Optimization:
+- [x] Design Dimensional Model (Fact tables: `fact_cargo_tracking`, `fact_flight_delays`; Dimension tables: `dim_aircraft`, `dim_airport`)
+- [x] Calculate core KPIs: cargo transit delays, fuel burn proxies, SLA breaches, high-risk corridor analytics
+- [x] Performance Tuning & Storage Optimization:
   - Benchmark query plans using `EXPLAIN EXTENDED`
   - Evaluate and implement Liquid Clustering (`CLUSTER BY`) vs. traditional Z-ORDER
   - Schedule table maintenance routines (`OPTIMIZE`, `VACUUM`)
