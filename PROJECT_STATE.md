@@ -52,11 +52,11 @@
 - [x] Enrich streaming telemetry with reference airport coordinates and ambient weather dimensions
 
 ### Phase 4: Code Modularization, Unit Testing & CI/CD
-- [ ] Establish secure CI/CD service principal or GitHub Actions OIDC connection to Azure
-- [ ] Refactor PySpark transformation logic from notebooks into modular Python packages (`src/`)
-- [ ] Write unit tests using `pytest` and `chispa` (DataFrame assertions)
-- [ ] Configure GitHub Actions workflow: automated linting (`black`, `flake8`), static checks, and unit test runner
-- [ ] Enforce Pull Request (PR) review workflow before merging into `main`
+- [x] Establish secure CI/CD service principal or GitHub Actions OIDC connection to Azure
+- [x] Refactor PySpark transformation logic from notebooks into modular Python packages (`src/`)
+- [x] Write unit tests using `pytest` and `chispa` (DataFrame assertions)
+- [x] Configure GitHub Actions workflow: automated linting (`black`, `flake8`), static checks, and unit test runner
+- [x] Enforce Pull Request (PR) review workflow before merging into `main`
 
 ### Phase 5: Gold Layer (Star Schema, Business Metrics & Performance Tuning)
 - [x] Design Dimensional Model (Fact tables: `fact_cargo_tracking`, `fact_flight_delays`; Dimension tables: `dim_aircraft`, `dim_airport`)
