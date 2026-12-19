@@ -13,6 +13,7 @@
 ## Databricks & Unity Catalog Configuration
 - **Secret Scope:** `kv-aircargo-scope` (backed by `kv-aircargo-dev-jm`)
 - **Compute (FinOps):** `cluster-aircargo-dev` (`Standard_D4ds_v5`, 4 cores / 16 GB RAM, Single Node, Photon off, auto-termination: 15 min)
+- **Workflow & Job Compute:** `aircargo_lakehouse_pipeline` → shared `aircargo_job_cluster` (`Standard_D4ds_v5`, Single Node, Photon off, `1 DBU/h`)
 - **Storage Credential:** `sc_aircargo_dev`
 - **External Locations:** `ext_aircargo_landing`, `ext_aircargo_bronze`, `ext_aircargo_silver`, `ext_aircargo_gold`
 - **Catalog:** `aircargo_dev`
@@ -67,10 +68,10 @@
   - Schedule table maintenance routines (`OPTIMIZE`, `VACUUM`)
 
 ### Phase 6: Orchestration & Production Workflows
-- [ ] Define production DAG in Databricks Workflows (ingestion → bronze → silver → gold)
-- [ ] Configure cost-effective ephemeral Job Clusters (auto-provision and terminate per run)
-- [ ] Set up retry policies, task dependencies, and alert notifications (email/webhook on failure)
-- [ ] Parameterize pipeline runs for backfilling and scheduled incremental loads
+- [x] Define production DAG in Databricks Workflows (`aircargo_lakehouse_pipeline`, Git source, exported as YAML in `resources/`)
+- [x] Configure cost-effective ephemeral Job Clusters (`aircargo_job_cluster`, auto-provision and terminate per run)
+- [x] Set up retry policies, task dependencies, and alert notifications (email on failure)
+- [x] Parameterize pipeline runs for backfilling and scheduled incremental loads (`env`, `run_date`, `run_mode`)
 
 ### Phase 7: Analytics Serving, Power BI & Portfolio Documentation
 - [ ] Expose Gold Delta tables via Databricks SQL Serverless Warehouse
