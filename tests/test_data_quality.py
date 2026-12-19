@@ -15,17 +15,17 @@ CARGO_SCHEMA = StructType(
 
 def test_split_cargo_quarantine_routes_valid_and_invalid_rows(spark):
     rows = [
-        # Poprawny rekord
+        # Valid record
         ("M-001", "WAW", "FRA", 1200.0, 50000.0),
-        # Poprawny rekord z brakujaca deklarowana wartoscia (dozwolone)
+        # Valid record with missing declared value (allowed)
         ("M-002", "FRA", "JFK", 850.5, None),
-        # Bledna waga (<= 0)
+        # Invalid weight (<= 0)
         ("M-003", "WAW", "LHR", 0.0, 10000.0),
-        # Ujemna wartosc
+        # Negative declared value
         ("M-004", "WAW", "AMS", 500.0, -100.0),
-        # Ta sama stacja poczatkowa i koncowa
+        # Same origin and destination station
         ("M-005", "FRA", "FRA", 300.0, 5000.0),
-        # Brak manifest_id + ujemna waga (dwa bledy w jednym wierszu)
+        # Missing manifest_id + negative weight (two errors in one row)
         (None, "WAW", "CDG", -10.0, 2000.0),
     ]
     df = spark.createDataFrame(rows, schema=CARGO_SCHEMA)
