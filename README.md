@@ -7,19 +7,22 @@ End-to-end Data Engineering lakehouse built on **Microsoft Azure** and **Azure D
 ```mermaid
 flowchart LR
     subgraph Ingestion
-        EH[Azure Event Hubs<br/>Live Flight Telemetry]
-        ADLS[ADLS Gen2 Landing<br/>Batch Manifests, Weather & Reference]
+        EH["Azure Event Hubs<br/>Live Flight Telemetry"]
+        ADLS["ADLS Gen2 Landing<br/>Batch Manifests, Weather & Reference"]
     end
 
     subgraph Databricks["Azure Databricks (Unity Catalog & Delta Lake)"]
-        B[Bronze Layer<br/>Streaming Consumer & Auto Loader]
-        S[Silver Layer<br/>Deduplication, DQ Quarantine & PII Masking]
-        G[Gold Layer<br/>Star Schema, H3 Corridor Risk & Route KPI Marts]
+        B["Bronze Layer<br/>Streaming Consumer & Auto Loader"]
+        S["Silver Layer<br/>Deduplication, DQ Quarantine & PII Masking"]
+        G["Gold Layer<br/>Star Schema, H3 Corridor Risk & Route KPI Marts"]
     end
 
-    subgraph Consumption["BI & Governance"]
-        PBI[Power BI<br/>Offline Import / Direct]
-        KV[Azure Key Vault<br/>Secrets Management]
+    subgraph Security
+        KV["Azure Key Vault<br/>Secrets Management"]
+    end
+
+    subgraph BI
+        PBI["Power BI<br/>Offline Import / Direct"]
     end
 
     EH --> B
