@@ -37,7 +37,7 @@ resources:
           depends_on:
             - task_key: 03_batch_generator
           notebook_task:
-            notebook_path: notebooks/04_batch_reference_bronze_autoloade
+            notebook_path: notebooks/04_batch_reference_bronze_autoloader
             source: GIT
           job_cluster_key: aircargo_job_cluster
 
