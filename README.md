@@ -7,30 +7,40 @@ End-to-end Data Engineering lakehouse built on **Microsoft Azure** and **Azure D
 ```mermaid
 flowchart LR
     subgraph Ingestion
-        EH["Azure Event Hubs<br/>Live Flight Telemetry"]
-        ADLS["ADLS Gen2 Landing<br/>Batch Manifests, Weather & Reference"]
-    end
-
-    subgraph Databricks["Azure Databricks (Unity Catalog & Delta Lake)"]
-        B["Bronze Layer<br/>Streaming Consumer & Auto Loader"]
-        S["Silver Layer<br/>Deduplication, DQ Quarantine & PII Masking"]
-        G["Gold Layer<br/>Star Schema, H3 Corridor Risk & Route KPI Marts"]
+        EH["Azure Event Hubs<br/>Flight telemetry stream"]
+        ADLS["ADLS Gen2 Landing<br/>Manifests, weather & ref"]
     end
 
     subgraph Security
-        KV["Azure Key Vault<br/>Secrets Management"]
+        KV["Azure Key Vault<br/>Secrets & credentials"]
+    end
+
+    subgraph Databricks["Azure Databricks (Unity Catalog & Delta Lake)"]
+        B["Bronze Layer<br/>Stream & Auto Loader"]
+        S["Silver Layer<br/>Dedup, DQ & PII masking"]
+        G["Gold Layer<br/>Star Schema, H3 & ESG"]
     end
 
     subgraph BI
-        PBI["Power BI<br/>Offline Import / Direct"]
+        PBI["Power BI<br/>KPIs & semantic model"]
     end
 
     EH --> B
     ADLS --> B
+    KV -.-> Databricks
     B --> S
     S --> G
     G --> PBI
-    KV -.-> Databricks
+
+    classDef azure fill:#e8f4fc,stroke:#0078d4,color:#1f2328
+    classDef layer fill:#eef2ff,stroke:#4f46e5,color:#1f2328
+    class EH,ADLS,KV,PBI azure
+    class B,S,G layer
+
+    style Ingestion fill:#f6f8fa,stroke:#d0d7de,color:#1f2328
+    style Security fill:#f6f8fa,stroke:#d0d7de,color:#1f2328
+    style Databricks fill:#f6f8fa,stroke:#0078d4,color:#1f2328
+    style BI fill:#f6f8fa,stroke:#d0d7de,color:#1f2328
 ```
 
 ## Key Features
